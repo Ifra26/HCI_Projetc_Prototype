@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Golden Age — Talk to the Geniuses</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0d5c45;
+  --green-dark:#083d2e;
+  --green-light:#1a7a5e;
+  --accent:#2dc98a;
+  --accent-soft:#e8f7f1;
+  --gold:#c9a84c;
+  --cream:#faf7f2;
+  --text:#1a1a1a;
+  --muted:#6b7280;
+  --white:#ffffff;
+  --card-bg:#ffffff;
+  --border:#e5e7eb;
+  --purple:#6b46c1;
+  --purple-light:#ede9fe;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;animation:fadeIn 0.35s ease}
+.screen.active{display:flex;flex-direction:column}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{background:var(--green-dark);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:18px;letter-spacing:0.5px;display:flex;align-items:center;gap:8px}
+.nav-logo span{font-size:20px}
+.nav-back{color:var(--accent);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;background:none;border:none;font-family:inherit}
+.nav-back:hover{color:white}
+
+/* SPLASH */
+#screen-splash{background:var(--green-dark);position:relative;overflow:hidden;justify-content:center;align-items:center;text-align:center;padding:40px 24px}
+.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%, #1a5c42 0%, #083d2e 60%, #041f17 100%);z-index:0}
+.splash-pattern{position:absolute;inset:0;opacity:0.06;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px;z-index:0}
+.splash-content{position:relative;z-index:1;max-width:380px;margin:0 auto}
+.splash-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(45,201,138,0.15);border:1px solid rgba(45,201,138,0.3);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--accent);margin-bottom:24px;letter-spacing:0.5px}
+.splash-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.splash-scholars-img{display:flex;justify-content:center;margin-bottom:28px}
+.scholars-row{display:flex;gap:-8px}
+.scholar-avatar{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:22px;margin-left:-10px;overflow:hidden}
+.scholar-avatar:first-child{margin-left:0}
+.splash-title{font-family:'Playfair Display',serif;font-size:32px;color:white;line-height:1.25;margin-bottom:12px}
+.splash-title em{color:var(--gold);font-style:italic}
+.splash-desc{color:rgba(255,255,255,0.65);font-size:14px;line-height:1.7;margin-bottom:32px}
+.btn-primary{background:var(--accent);color:var(--green-dark);border:none;padding:15px 28px;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;width:100%;font-family:inherit;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{background:#25b87a;transform:translateY(-1px)}
+.btn-secondary{background:rgba(255,255,255,0.08);color:white;border:1px solid rgba(255,255,255,0.15);padding:13px 28px;border-radius:12px;font-size:14px;cursor:pointer;width:100%;font-family:inherit;margin-top:12px;transition:all 0.2s}
+.btn-secondary:hover{background:rgba(255,255,255,0.15)}
+.wisdom-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;margin-top:28px;text-align:left}
+.wisdom-label{font-size:10px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.wisdom-quote{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,0.8);font-size:13px;line-height:1.6}
+.wisdom-attr{font-size:11px;color:var(--gold);margin-top:6px}
+
+/* SCHOLARS LIST */
+#screen-scholars{background:var(--cream)}
+.scholars-header{padding:20px 24px 8px}
+.scholars-count{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--green);font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+.scholars-title{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:4px}
+.scholars-sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.scholars-list{padding:0 16px 100px;display:flex;flex-direction:column;gap:10px}
+.scholar-card{background:white;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;border:1.5px solid transparent;transition:all 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.scholar-card:hover{border-color:var(--accent);transform:translateX(3px)}
+.scholar-card.selected{border-color:var(--accent);background:#f0fdf7}
+.sc-avatar{width:50px;height:50px;border-radius:12px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden}
+.sc-info{flex:1;min-width:0}
+.sc-name{font-size:15px;font-weight:500;margin-bottom:2px}
+.sc-epithet{font-size:11px;color:var(--muted);margin-bottom:4px}
+.sc-tags{display:flex;gap:5px;flex-wrap:wrap}
+.sc-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+.tag-green{background:var(--accent-soft);color:var(--green)}
+.tag-purple{background:var(--purple-light);color:var(--purple)}
+.tag-gold{background:#fef3c7;color:#92400e}
+.sc-dates{font-size:11px;color:var(--muted);margin-top:3px}
+.sc-arrow{color:var(--accent);font-size:18px;flex-shrink:0}
+
+/* SCHOLAR DETAIL */
+#screen-detail{background:var(--cream)}
+.detail-hero{background:var(--green-dark);padding:28px 24px 36px;position:relative;overflow:hidden}
+.detail-hero-bg{position:absolute;inset:0;opacity:0.08;background:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 30px);background-size:30px 30px}
+.detail-hero-content{position:relative;z-index:1}
+.detail-avatar{width:70px;height:70px;border-radius:16px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:36px;border:2px solid var(--gold);margin-bottom:14px}
+.detail-name{font-family:'Playfair Display',serif;font-size:24px;color:white;margin-bottom:4px}
+.detail-epithet{color:var(--gold);font-size:13px;margin-bottom:8px}
+.detail-meta{color:rgba(255,255,255,0.6);font-size:12px;margin-bottom:16px}
+.detail-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.detail-tag{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.15)}
+.btn-start{background:var(--accent);color:var(--green-dark);border:none;padding:13px 24px;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;transition:all 0.2s}
+.btn-start:hover{background:#25b87a}
+.detail-facts{padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.fact-card{background:white;border-radius:14px;padding:14px 16px;border-left:3px solid var(--accent)}
+.fact-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;margin-right:8px}
+.fact-title{font-size:13px;font-weight:500;margin-bottom:4px;display:flex;align-items:center}
+.fact-desc{font-size:13px;color:var(--muted);line-height:1.6;padding-left:16px}
+
+/* CHAT */
+#screen-chat{background:var(--cream)}
+.chat-header{background:white;padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.chat-avatar{width:40px;height:40px;border-radius:10px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:20px}
+.chat-name{font-size:15px;font-weight:500}
+.chat-status{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:4px}
+.chat-status::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%}
+.chat-lang{display:flex;gap:6px;margin-left:auto}
+.lang-btn{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:white;cursor:pointer;font-family:inherit;transition:all 0.15s}
+.lang-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.chat-messages{flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding-bottom:160px}
+.msg{max-width:82%;display:flex;flex-direction:column;gap:4px}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.msg-bubble{padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.65}
+.msg.bot .msg-bubble{background:white;color:var(--text);border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.07)}
+.msg.user .msg-bubble{background:var(--purple);color:white;border-bottom-right-radius:4px}
+.msg-time{font-size:11px;color:var(--muted)}
+.msg-actions{display:flex;gap:6px}
+.msg-action-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:3px 8px;font-size:11px;cursor:pointer;color:var(--muted);font-family:inherit}
+.msg-action-btn:hover{border-color:var(--accent);color:var(--green)}
+.typing-bubble{background:white;padding:12px 16px;border-radius:18px;border-bottom-left-radius:4px;display:flex;gap:5px;align-items:center;width:fit-content;box-shadow:0 1px 3px rgba(0,0,0,0.07)}
+.typing-dot{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:typingAnim 1.2s infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes typingAnim{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);padding:10px 16px 16px}
+.quick-replies{display:flex;gap:7px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.quick-replies::-webkit-scrollbar{display:none}
+.qr-btn{white-space:nowrap;font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:white;cursor:pointer;font-family:inherit;transition:all 0.15s;flex-shrink:0}
+.qr-btn:hover{border-color:var(--accent);color:var(--green)}
+.chat-input-row{display:flex;gap:10px;align-items:center}
+.chat-input{flex:1;border:1.5px solid var(--border);border-radius:24px;padding:11px 16px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;background:var(--cream)}
+.chat-input:focus{border-color:var(--accent)}
+.chat-send{width:42px;height:42px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:18px;transition:all 0.2s;flex-shrink:0}
+.chat-send:hover{background:#25b87a;transform:scale(1.05)}
+.quiz-btn-chat{background:var(--gold);color:#5a3a00;border:none;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+
+/* JOURNEY */
+#screen-journey{background:var(--cream)}
+.journey-header{background:var(--green-dark);padding:24px;position:relative;overflow:hidden}
+.journey-header-bg{position:absolute;inset:0;opacity:0.06;background:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 20px);background-size:20px 20px}
+.journey-header-content{position:relative;z-index:1}
+.rank-card{background:var(--accent);border-radius:16px;padding:18px 20px;margin-bottom:0}
+.rank-label{font-size:11px;color:rgba(255,255,255,0.75);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.rank-title{font-family:'Playfair Display',serif;font-size:22px;color:white;margin-bottom:2px}
+.rank-sub{font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:12px}
+.rank-progress{background:rgba(255,255,255,0.25);border-radius:10px;height:6px;margin-bottom:6px}
+.rank-bar{background:white;height:6px;border-radius:10px;width:17%;transition:width 1s ease}
+.rank-pct{font-size:12px;color:rgba(255,255,255,0.85)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px 20px 0}
+.stat-card{background:white;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.stat-icon{font-size:22px;margin-bottom:2px}
+.stat-val{font-size:20px;font-weight:500;color:var(--text)}
+.stat-lbl{font-size:11px;color:var(--muted);text-align:center}
+.badges-section{padding:20px 20px 100px}
+.section-title{font-size:16px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.badges-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge-card{background:white;border-radius:14px;padding:16px;text-align:center;border:1.5px solid var(--border)}
+.badge-card.earned{border-color:var(--gold);background:#fffbeb}
+.badge-icon{font-size:28px;margin-bottom:8px}
+.badge-name{font-size:13px;font-weight:500;margin-bottom:3px}
+.badge-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.badge-locked{filter:grayscale(1);opacity:0.45}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;z-index:50}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 12px;cursor:pointer;transition:all 0.15s;background:none;border:none;font-family:inherit}
+.nav-item span:first-child{font-size:20px}
+.nav-item span:last-child{font-size:10px;color:var(--muted)}
+.nav-item.active span:last-child{color:var(--green)}
+.nav-item.active span:first-child{transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="screen-splash" class="screen active">
+  <div class="splash-bg"></div>
+  <div class="splash-pattern"></div>
+  <div class="splash-content">
+    <div class="splash-badge">LIVE · POWERED BY GEMINI AI</div>
+    <div class="splash-scholars-img">
+      <div class="scholars-row">
+        <div class="scholar-avatar">🧪</div>
+        <div class="scholar-avatar">📐</div>
+        <div class="scholar-avatar">🔭</div>
+        <div class="scholar-avatar">📚</div>
+        <div class="scholar-avatar">⚕️</div>
+      </div>
+    </div>
+    <h1 class="splash-title">Talk to the<br><em>Golden Age</em> Geniuses</h1>
+    <p class="splash-desc">Step into history. Have real conversations with the legendary Muslim scientists who shaped the modern world.</p>
+    <div style="display:flex;gap:10px;justify-content:center;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:28px">
+      <span>8 Scholars</span><span>·</span><span>Real Voices</span><span>·</span><span>Free Forever</span>
+    </div>
+    <button class="btn-primary" onclick="goTo('screen-scholars')">+ Begin Your Journey</button>
+    <button class="btn-secondary" onclick="goTo('screen-journey')">🏆 My Journey &amp; Achievements</button>
+    <div class="wisdom-box">
+      <div class="wisdom-label">Today's Wisdom</div>
+      <div class="wisdom-quote">"Travelling — it leaves you speechless, then turns you into a storyteller."</div>
+      <div class="wisdom-attr">— Ibn Battuta</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHOLARS LIST -->
+<div id="screen-scholars" class="screen">
+  <nav>
+    <button class="nav-back" onclick="goTo('screen-splash')">← Back</button>
+    <div class="nav-logo"><span>⭐</span> Golden Age UX</div>
+    <div style="width:60px"></div>
+  </nav>
+  <div class="scholars-header">
+    <div class="scholars-count">8 Golden Age Scholars</div>
+    <h2 class="scholars-title">Choose a <em style="font-family:'Playfair Display',serif;color:var(--green);font-style:italic">Scholar</em></h2>
+    <p class="scholars-sub">Tap anyone to meet them. They'll introduce themselves and answer anything you ask.</p>
+  </div>
+  <div class="scholars-list" id="scholars-list"></div>
+</div>
+
+<!-- SCHOLAR DETAIL -->
+<div id="screen-detail" class="screen">
+  <div id="detail-hero" class="detail-hero">
+    <div class="detail-hero-bg"></div>
+    <div class="detail-hero-content">
+      <button class="nav-back" onclick="goTo('screen-scholars')" style="margin-bottom:16px">← Choose another</button>
+      <div class="detail-avatar" id="detail-avatar">🔬</div>
+      <div class="detail-name" id="detail-name">Ibn Sina</div>
+      <div class="detail-epithet" id="detail-epithet">Avicenna</div>
+      <div class="detail-meta" id="detail-meta">980–1037 CE · Bukhara, Persia</div>
+      <div class="detail-tags" id="detail-tags"></div>
+      <button class="btn-start" onclick="startChat()">+ Start Conversation</button>
+    </div>
+  </div>
+  <div class="detail-facts" id="detail-facts"></div>
+</div>
+
+<!-- CHAT -->
+<div id="screen-chat" class="screen">
+  <div class="chat-header">
+    <button class="nav-back" onclick="goTo('screen-detail')" style="margin-right:6px">←</button>
+    <div class="chat-avatar" id="chat-avatar">⚕️</div>
+    <div style="flex:1">
+      <div class="chat-name" id="chat-name">Ibn Sina</div>
+      <div class="chat-status">Available to speak with you</div>
+    </div>
+    <div class="chat-lang">
+      <button class="lang-btn active" onclick="setLang('en',this)">🇺🇸 English</button>
+      <button class="lang-btn" onclick="setLang('ur',this)">اردو</button>
+    </div>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-footer">
+    <div class="quick-replies" id="quick-replies"></div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" placeholder="Ask anything..." onkeydown="handleKey(event)"/>
+      <button class="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<div id="screen-journey" class="screen">
+  <nav>
+    <button class="nav-back" onclick="goTo('screen-splash')">← Back</button>
+    <div class="nav-logo"><span>⭐</span> Golden Age UX</div>
+    <div style="width:60px"></div>
+  </nav>
+  <div class="journey-header">
+    <div class="journey-header-bg"></div>
+    <div class="journey-header-content">
+      <div class="rank-card">
+        <div class="rank-label">Your Rank</div>
+        <div class="rank-title">New Apprentice</div>
+        <div class="rank-sub">Welcome, seeker of wisdom.</div>
+        <div class="rank-progress"><div class="rank-bar" id="rank-bar"></div></div>
+        <div class="rank-pct">2/12 badges · 17%</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-val" id="stat-msgs">8</div><div class="stat-lbl">Messages Sent</div></div>
+    <div class="stat-card"><div class="stat-icon">🧑‍🎓</div><div class="stat-val">6/8</div><div class="stat-lbl">Scholars Met</div></div>
+    <div class="stat-card"><div class="stat-icon">🎬</div><div class="stat-val">1/8</div><div class="stat-lbl">Reels Watched</div></div>
+    <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-val">1</div><div class="stat-lbl">Quizzes Done</div></div>
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-val">40%</div><div class="stat-lbl">Quiz Accuracy</div></div>
+    <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-val">2</div><div class="stat-lbl">Days Visited</div></div>
+  </div>
+  <div class="badges-section">
+    <div class="section-title">🏅 Achievement Badges</div>
+    <div class="badges-grid">
+      <div class="badge-card earned"><div class="badge-icon">✨</div><div class="badge-name">First Steps</div><div class="badge-desc">Begin your journey through the Golden Age</div></div>
+      <div class="badge-card earned"><div class="badge-icon">🔍</div><div class="badge-name">Curious Mind</div><div class="badge-desc">Ask 20 questions to the scholars</div></div>
+      <div class="badge-card badge-locked"><div class="badge-icon">📖</div><div class="badge-name">Scholar</div><div class="badge-desc">Meet all 8 Golden Age scholars</div></div>
+      <div class="badge-card badge-locked"><div class="badge-icon">🏆</div><div class="badge-name">Master</div><div class="badge-desc">Complete all quizzes with 80%+</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const scholars = [
+  {id:'ibn-sina',name:'Ibn Sina',epithet:'Avicenna',tags:['Physician','Philosopher'],dates:'980–1037 CE · Bukhara, Persia',avatar:'⚕️',color:'#1a7a5e',
+   intro:"As-salamu alaykum! I am Ibn Sina — known in the West as Avicenna. I wrote the Canon of Medicine, which guided physicians for over 600 years. Ask me anything about medicine, philosophy, or the nature of the soul.",
+   introUr:"السلام علیکم! میں ابن سینا ہوں — مغرب میں Avicenna کے نام سے جانا جاتا ہوں۔ میں نے طب کی کتاب لکھی جو 600 سال تک معالجوں کی رہنما رہی۔",
+   facts:['Wrote over 450 works on medicine, philosophy, and science','His Canon of Medicine was used in European universities until 17th century','Described 760 drugs and their medicinal properties','Proposed quarantine for infectious diseases — 700 years before Europe'],
+   replies:['Who are you?','Tell me about medicine','What is the soul?','How did you study?']},
+  {id:'al-khwarizmi',name:'Al-Khwarizmi',epithet:'Father of Algebra',tags:['Mathematician','Astronomer'],dates:'c.780–850 CE · Baghdad',avatar:'📐',color:'#7c3aed',
+   intro:"Peace be upon you. I am Muhammad ibn Musa al-Khwarizmi, scholar of the House of Wisdom in Baghdad. The word 'algebra' comes from my book Al-Kitab al-mukhtasar. Without my work, there would be no algorithms, no computing.",
+   introUr:"آپ پر سلامتی ہو۔ میں محمد بن موسی الخوارزمی ہوں، بیت الحکمۃ کا عالم۔ لفظ 'الجبرا' میری کتاب سے آیا ہے۔",
+   facts:['The word "algorithm" derives from the Latin form of his name','Introduced Hindu-Arabic numerals (0-9) to the Islamic world','Wrote the first book on algebra: Al-Kitab al-mukhtasar','His geographic work improved Ptolemy\'s map of the world'],
+   replies:['What is algebra?','Tell me about zero','How did you invent algorithms?','What was Baghdad like?']},
+  {id:'ibn-al-haytham',name:'Ibn al-Haytham',epithet:'Alhazen',tags:['Physicist','Father of Optics'],dates:'965–1040 CE · Basra & Cairo',avatar:'🔭',color:'#b45309',
+   intro:"Greetings. I am Ibn al-Haytham, known in the West as Alhazen. I proved that vision occurs when light enters the eye — not rays emitted from it. I invented the scientific method through systematic experimentation.",
+   introUr:"سلام۔ میں ابن الہیثم ہوں جسے مغرب میں Alhazen کہتے ہیں۔ میں نے ثابت کیا کہ آنکھ روشنی وصول کرتی ہے، خارج نہیں کرتی۔",
+   facts:['Wrote the Book of Optics — most influential physics text of medieval times','First to describe the camera obscura correctly','Invented the scientific method 600 years before Galileo','Proved light travels in straight lines through experiments'],
+   replies:['How does sight work?','Tell me about light','What is camera obscura?','Tell me about your experiments']},
+  {id:'al-razi',name:'Al-Razi',epithet:'Rhazes',tags:['Physician','Alchemist'],dates:'865–925 CE · Rayy & Baghdad',avatar:'🧪',color:'#dc2626',
+   intro:"Salutations! I am Muhammad ibn Zakariya al-Razi. I discovered alcohol and sulfuric acid in my laboratory. I was the first to distinguish smallpox from measles. I believe in evidence over authority — even the ancients can be wrong.",
+   introUr:"سلام! میں محمد بن زکریا الرازی ہوں۔ میں نے الکوحل اور گندھک کا تیزاب دریافت کیا۔ چیچک اور خسرہ میں فرق پہلی بار میں نے بیان کیا۔",
+   facts:['First physician to distinguish smallpox from measles','Discovered ethanol (alcohol) and sulfuric acid','Wrote over 200 medical books','First to use animal gut for sutures in surgery'],
+   replies:['What did you discover?','Tell me about smallpox','What is alchemy?','How do you treat patients?']},
+  {id:'al-biruni',name:'Al-Biruni',epithet:'Master of Sciences',tags:['Polymath','Geographer'],dates:'973–1048 CE · Khwarezm & India',avatar:'🌍',color:'#059669',
+   intro:"Peace! I am Abu Rayhan al-Biruni. I traveled to India and learned Sanskrit to study their science and religion. I calculated the Earth's radius with remarkable accuracy using only mathematics and observation.",
+   introUr:"سلام! میں ابو ریحان البیرونی ہوں۔ میں نے ہندوستان کا سفر کیا اور ریاضی سے زمین کا رداس حیرت انگیز درستی سے ناپا۔",
+   facts:['Calculated Earth\'s radius within 1% accuracy — in the 11th century','Learned Sanskrit to study Indian science firsthand','Wrote Kitab al-Hind — first comparative study of cultures','Proposed Earth rotates on its axis, centuries before Copernicus'],
+   replies:['How did you measure the Earth?','Tell me about India','What is your greatest work?','Tell me about astronomy']},
+  {id:'ibn-battuta',name:'Ibn Battuta',epithet:'The Greatest Traveler',tags:['Explorer','Geographer'],dates:'1304–1369 CE · Tangier, Morocco',avatar:'🗺️',color:'#0369a1',
+   intro:"Peace be upon you, dear friend! I am Abu Abdullah Muhammad ibn Battuta. I traveled 117,000 kilometers over 29 years — three times farther than Marco Polo. I witnessed empires rise and fall, plagues and wonders.",
+   introUr:"آپ پر سلامتی ہو! میں ابن بطوطہ ہوں۔ میں نے 29 سال میں 117,000 کلومیٹر سفر کیا — مارکو پولو سے تین گنا زیادہ۔",
+   facts:['117,000 km journey — longest by any medieval traveler','Visited 44 modern countries across Africa, Asia, and Europe','His book Rihla is the primary eyewitness account of 14th century world','Witnessed and documented the Black Death in Damascus, 1348'],
+   replies:['Who are you?','Tell me about your travels','What was the Black Death like?','Which was your favorite land?']},
+  {id:'al-jazari',name:'Al-Jazari',epithet:'Father of Robotics',tags:['Engineer','Inventor'],dates:'1136–1206 CE · Diyar Bakr',avatar:'⚙️',color:'#7c3aed',
+   intro:"Greetings, curious mind! I am Ismail al-Jazari. I built mechanical elephants, musical robots, and programmable automata. My Book of Knowledge of Ingenious Mechanical Devices described 100 machines.",
+   introUr:"سلام، اے تجسس رکھنے والے! میں اسماعیل الجزری ہوں۔ میں نے مکینیکل ہاتھی، موسیقی روبوٹ اور پروگرام ہونے والی مشینیں بنائیں۔",
+   facts:['Built the first programmable robot — a musical automaton','Invented the crankshaft — fundamental to all modern engines','Created the first flush mechanism','His elephant water clock was 11 feet tall'],
+   replies:['What machines did you build?','What is a robot?','Tell me about your clock','How did you learn engineering?']},
+  {id:'ibn-rushd',name:'Ibn Rushd',epithet:'Averroes',tags:['Philosopher','Jurist'],dates:'1126–1198 CE · Córdoba, Spain',avatar:'📜',color:'#92400e',
+   intro:"Greetings from Andalusia! I am Ibn Rushd, called Averroes in the West. I preserved and commented on all of Aristotle's works, sparking the European Renaissance. Without me, Aristotle might have been lost to history.",
+   introUr:"اندلس سے سلام! میں ابن رشد ہوں جسے مغرب Averroes کہتا ہے۔ میں نے ارسطو کے تمام کام محفوظ کیے جس سے یورپی نشاۃ ثانیہ کا آغاز ہوا۔",
+   facts:['Wrote 38 commentaries on Aristotle\'s works','His writings sparked the European Renaissance','Advocated for reason and philosophy in Islamic scholarship','First to describe the function of the retina in the eye'],
+   replies:['Who is Aristotle?','Tell me about philosophy','What is the Renaissance?','Tell me about Andalusia']}
+];
+
+let currentScholar = null;
+let msgCount = 0;
+let currentLang = 'en';
+
+function goTo(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0,0);
+  if(screenId==='screen-journey'){
+    setTimeout(()=>{document.getElementById('rank-bar').style.width='17%'},300);
+  }
+}
+
+function renderScholars(){
+  const list = document.getElementById('scholars-list');
+  list.innerHTML = scholars.map(s=>`
+    <div class="scholar-card" onclick="selectScholar('${s.id}')">
+      <div class="sc-avatar" style="background:${s.color}20">${s.avatar}</div>
+      <div class="sc-info">
+        <div class="sc-name">${s.name} <span style="font-size:12px;font-weight:400;color:var(--muted)">${s.epithet}</span></div>
+        <div class="sc-tags">${s.tags.map((t,i)=>`<span class="sc-tag ${i===0?'tag-green':'tag-purple'}">${t}</span>`).join('')}</div>
+        <div class="sc-dates">${s.dates}</div>
+      </div>
+      <div class="sc-arrow">›</div>
+    </div>
+  `).join('');
+}
+
+function selectScholar(id){
+  currentScholar = scholars.find(s=>s.id===id);
+  document.getElementById('detail-avatar').textContent = currentScholar.avatar;
+  document.getElementById('detail-name').textContent = currentScholar.name;
+  document.getElementById('detail-epithet').textContent = currentScholar.epithet;
+  document.getElementById('detail-meta').textContent = currentScholar.dates;
+  document.getElementById('detail-tags').innerHTML = currentScholar.tags.map(t=>`<span class="detail-tag">${t}</span>`).join('');
+  document.getElementById('detail-facts').innerHTML = currentScholar.facts.map(f=>`
+    <div class="fact-card">
+      <div class="fact-title"><span class="fact-dot"></span> Key Fact</div>
+      <div class="fact-desc">${f}</div>
+    </div>
+  `).join('');
+  goTo('screen-detail');
+}
+
+function startChat(){
+  if(!currentScholar) return;
+  document.getElementById('chat-avatar').textContent = currentScholar.avatar;
+  document.getElementById('chat-name').textContent = currentScholar.name;
+  document.getElementById('chat-input').placeholder = `Ask ${currentScholar.name} anything...`;
+  const msgs = document.getElementById('chat-messages');
+  msgs.innerHTML = '';
+  msgCount = 0;
+  currentLang = 'en';
+  document.querySelectorAll('.lang-btn').forEach((b,i)=>{b.classList.toggle('active',i===0)});
+  const intro = currentLang==='ur' ? currentScholar.introUr : currentScholar.intro;
+  addBotMessage(intro);
+  renderQuickReplies();
+  goTo('screen-chat');
+}
+
+function addBotMessage(text){
+  const msgs = document.getElementById('chat-messages');
+  const typing = document.createElement('div');
+  typing.className='msg bot';
+  typing.innerHTML=`<div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    const now = new Date();
+    const time = now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')+' PM';
+    const div = document.createElement('div');
+    div.className='msg bot';
+    div.innerHTML=`<div class="msg-bubble">${text}</div><div style="display:flex;justify-content:space-between;align-items:center"><div class="msg-time">${time}</div><div class="msg-actions"><button class="msg-action-btn">🔊</button><button class="msg-action-btn">📋</button></div></div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop=msgs.scrollHeight;
+  },1200);
+}
+
+function addUserMessage(text){
+  const msgs = document.getElementById('chat-messages');
+  msgCount++;
+  document.getElementById('stat-msgs').textContent = 8+msgCount;
+  const div = document.createElement('div');
+  div.className='msg user';
+  div.innerHTML=`<div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+const responses = {
+  'who are you': s => `I am ${s.name}, ${s.epithet}. ${s.intro.split('.')[1] || 'A scholar of the Golden Age of Islam.'}`,
+  'default': s => `A fascinating question! As ${s.name}, I would say that knowledge is the greatest treasure one can seek. In my time, we believed that observation and reason were the keys to understanding the universe. What else would you like to know?`,
+};
+
+function getResponse(text, scholar){
+  const t = text.toLowerCase();
+  if(t.includes('who are you')||t.includes('introduce')) return `I am ${scholar.name}, known as ${scholar.epithet}. ${scholar.intro}`;
+  if(t.includes('greatest work')||t.includes('famous for')) return `My greatest contribution was indeed ${scholar.facts[0]}. This changed the course of history because it gave humanity new tools to understand the natural world.`;
+  if(t.includes('time')||t.includes('era')||t.includes('when')) return `I lived during the Islamic Golden Age — a remarkable era when Baghdad, Cordoba, and Cairo were the centers of world civilization. We translated Greek knowledge, then surpassed it. It was ${scholar.dates}.`;
+  if(t.includes('advice')||t.includes('wisdom')) return `My wisdom to you: "${scholar.facts[Math.floor(Math.random()*scholar.facts.length)]}". Never stop questioning. The pursuit of knowledge is among the noblest acts a person can undertake.`;
+  return `That is a profound question. As ${scholar.name}, I spent my life studying precisely such matters. ${scholar.facts[Math.floor(Math.random()*scholar.facts.length)]}. Does that answer your curiosity, or shall we explore further?`;
+}
+
+function sendMessage(text){
+  const input = document.getElementById('chat-input');
+  const msg = text || input.value.trim();
+  if(!msg || !currentScholar) return;
+  input.value='';
+  addUserMessage(msg);
+  const reply = getResponse(msg, currentScholar);
+  addBotMessage(reply);
+}
+
+function handleKey(e){ if(e.key==='Enter') sendMessage(); }
+
+function renderQuickReplies(){
+  if(!currentScholar) return;
+  const qr = document.getElementById('quick-replies');
+  qr.innerHTML = currentScholar.replies.map(r=>`<button class="qr-btn" onclick="sendMessage('${r}')">${r}</button>`).join('');
+}
+
+function setLang(lang, btn){
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(currentScholar){
+    const intro = lang==='ur' ? currentScholar.introUr : currentScholar.intro;
+    addBotMessage(lang==='ur' ? intro : intro);
+  }
+}
+
+renderScholars();
+</script>
+</body>
+</html>
